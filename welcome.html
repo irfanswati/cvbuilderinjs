@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>jQuery UI CV Builder App</title>
+
+<!-- ✅ jQuery + jQuery UI CDN Links -->
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
+
+<style>
+    body { font-family: Arial, sans-serif; background: #f2f2f2; padding: 20px; }
+    h2 { color: white; background: #007bff; width: fit-content; padding: 10px; border-radius: 5px; }
+    form { background: white; padding: 20px; width: 550px; border-radius: 8px; }
+    label { font-weight: bold; }
+    input, textarea { width: 100%; padding: 8px; margin-top: 5px; margin-bottom: 20px;
+        border: 1px solid #ccc; border-radius: 5px; }
+    button { background: #007bff; color: white; padding: 10px 15px; border: none;
+        border-radius: 5px; font-size: 18px; cursor: pointer; }
+    button:hover { background: #0056d3; }
+    #progressbar { height: 20px; }
+</style>
+</head>
+
+<body>
+
+<h2>CV Builder App (jQuery UI Enhanced)</h2>
+
+<form onsubmit="return validateForm()">
+
+<div id="accordion">
+
+    <!-- ✅ Personal Info Section -->
+    <h3>Personal Information</h3>
+    <div>
+        <label>Full Name:</label>
+        <input type="text" id="name">
+
+        <label>Email:</label>
+        <input type="text" id="email">
+
+        <label>Date of Birth:</label>
+        <input type="text" id="dob" placeholder="Select Date">
+    </div>
+
+    <!-- ✅ Education -->
+    <h3>Educational Information</h3>
+    <div>
+        <label>Degree:</label>
+        <input type="text" id="degree">
+
+        <label>CGPA:</label>
+        <input type="text" id="cgpa">
+    </div>
+
+    <!-- ✅ Work Experience -->
+    <h3>Work Experience</h3>
+    <div>
+        <textarea id="experience" placeholder="Describe work experience..."></textarea>
+    </div>
+
+    <!-- ✅ Skills -->
+    <h3>Skills (Use Progress Bar)</h3>
+    <div>
+        <label>Skill Name:</label>
+        <input type="text" id="skillName" placeholder="Ex: JavaScript">
+
+        <label>Skill Level (%):</label>
+        <input type="text" id="skillLevel" placeholder="0 to 100">
+
+        <div id="progressbar"></div>
+    </div>
+
+    <!-- ✅ Languages -->
+    <h3>Languages</h3>
+    <div>
+        <input type="text" id="languages" placeholder="English, Urdu...">
+    </div>
+
+    <!-- ✅ References -->
+    <h3>References</h3>
+    <div>
+        <textarea id="references"></textarea>
+    </div>
+
+</div>
+
+<button type="submit">Submit CV</button>
+
+</form>
+
+<script>
+// ✅ Activate Accordion
+$(function () {
+    $("#accordion").accordion({
+        heightStyle: "content"
+    });
+
+    // ✅ Datepicker
+    $("#dob").datepicker({
+        changeYear: true,
+        yearRange: "1950:2030"
+    });
+
+    // ✅ Skills ProgressBar Updater
+    $("#skillLevel").on("input", function () {
+        let level = parseInt($(this).val()) || 0;
+        if (level >= 0 && level <= 100) {
+            $("#progressbar").progressbar({ value: level });
+        }
+    });
+});
+
+// ✅ Input Validation Functions
+function isString(v) { return /^[A-Za-z\s]+$/.test(v); }
+function isInteger(v) { return /^[0-9]+$/.test(v); }
+function isFloat(v) { return /^[0-9]*\.[0-9]+$/.test(v); }
+function validEmail(v) { return /^[A-Za-z0-9_.@]+$/.test(v); }
+
+// ✅ Main validation
+function validateForm() {
+    let name = $("#name").val().trim();
+    let email = $("#email").val().trim();
+    let dob = $("#dob").val().trim();
+    let degree = $("#degree").val().trim();
+    let cgpa = $("#cgpa").val().trim();
+
+    // Empty Check
+    if (!name || !email || !dob || !degree || !cgpa) {
+        alert("⚠ Please fill all required fields!");
+        return false;
+    }
+
+    if (!isString(name) || !isString(degree)) {
+        alert("❌ Only alphabets allowed for Name & Degree!");
+        return false;
+    }
+
+    if (!validEmail(email)) {
+        alert("❌ Invalid Email Format!");
+        return false;
+    }
+
+    if (!isFloat(cgpa)) {
+        alert("❌ CGPA must be float value Example: 3.5!!");
+        return false;
+    }
+
+    alert("✅ CV Submitted Successfully!");
+    return true;
+}
+</script>
+
+</body>
+</html>
